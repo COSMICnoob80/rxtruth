@@ -982,14 +982,14 @@ app.get('/', async (_req, res) => {
         .join('\n');
 
   const html = DASHBOARD_HTML
-    .replace('{{TRUE}}', String(stats.TRUE))
-    .replace('{{FALSE}}', String(stats.FALSE))
-    .replace('{{MISLEADING}}', String(stats.MISLEADING))
-    .replace('{{UNVERIFIABLE}}', String(stats.UNVERIFIABLE))
-    .replace('{{TOTAL}}', String(total))
-    .replace('{{CARD_OR_EMPTY}}', cardSection)
-    .replace('{{CLAIMS_OR_EMPTY}}', claimsSection)
-    .replace('{{RUN_TOKEN}}', escapeHtml(config.runToken));
+    .replaceAll('{{TRUE}}', String(stats.TRUE))
+    .replaceAll('{{FALSE}}', String(stats.FALSE))
+    .replaceAll('{{MISLEADING}}', String(stats.MISLEADING))
+    .replaceAll('{{UNVERIFIABLE}}', String(stats.UNVERIFIABLE))
+    .replaceAll('{{TOTAL}}', String(total))
+    .replaceAll('{{CARD_OR_EMPTY}}', cardSection)
+    .replaceAll('{{CLAIMS_OR_EMPTY}}', claimsSection)
+    .replaceAll('{{RUN_TOKEN}}', escapeHtml(config.runToken));
 
   res.type('html').send(html);
 });

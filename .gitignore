@@ -5,3 +5,6 @@ dist/
 data/
 # Private notes for the builder. Never published to GitHub.
 JUDGE-NOTES.md
+# Private keys must never be committed.
+*.key
+*.pem
