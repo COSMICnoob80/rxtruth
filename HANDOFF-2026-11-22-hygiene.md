@@ -1,23 +1,20 @@
-# Handoff — 2026-11-22 (Hermes hygiene pass)
+# Handoff — rxtruth (Prescription Truth)
+
+_Last pass: 2026-11-22 (Hermes hygiene, kanban t_24af2dcb)_
 
 ## What was done
-- Committed all tracked modifications (git add -u only; untracked files deliberately left alone) and pushed to origin.
-- Unpushed local commits before this pass: 0
+- Committed the whole deploy layer that had been left untracked: `Dockerfile`,
+  `.dockerignore`, `fly.toml`, `railway.toml`, `render.yaml`, `oracle-install.sh`,
+  the four `scripts/*.sh` helpers, `DEPLOY.md` + `DEPLOY_ORACLE.md`, and the
+  public half of the Oracle SSH key.
+- Pushed to `origin/main` (COSMICnoob80/rxtruth).
 
-## Untracked files (15) — reviewed, NOT committed
-?? .dockerignore
-?? DEPLOY.md
-?? DEPLOY_ORACLE.md
-?? Dockerfile
-?? HANDOFF-2026-11-22-hygiene.md
-?? "Screenshot 2026-09-10 at 20-01-31 Railway.png"
-?? fly.toml
-?? oracle-install.sh
-?? railway.toml
-?? render.yaml
-?? scripts/keepalive.sh
-?? scripts/oracle-capacity-poll.sh
+## State at handoff
+- Working tree clean. Live app: the Railway/Fly deployment described in DEPLOY.md.
+- `ssh-key-2026-09-14.key` (private) stays local — it is covered by `*.key` in
+  `.gitignore`. Only the `.pub` file is in git.
 
 ## Rules for the next worker
-- NEVER run `git add -A` here (untracked files may include large artifacts).
-- Current branch: main. Remote: https://github.com/COSMICnoob80/rxtruth.git.
+- Branch: `main`. Remote: https://github.com/COSMICnoob80/rxtruth.git
+- Never commit `.env` (gitignored) or the private key.
+- `JUDGE-NOTES.md` is deliberately ignored — internal notes, not published.

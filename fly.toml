@@ -1,0 +1,36 @@
+app = "rxtruth"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3001"
+  SOLANA_NETWORK = "devnet"
+  TELEGRAPH_BASE_URL = "http://13.237.89.59:7044"
+  GROQ_MODEL = "groq/compound-mini"
+  CRON_SCHEDULE = "0 */6 * * *"
+  MAX_CLAIMS_PER_RUN = "8"
+  HARVEST_QUERIES = "viral health claim,miracle cure warning,health misinformation trend,dangerous home remedy,viral medical advice"
+
+[[mounts]]
+  source = "rxtruth_data"
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

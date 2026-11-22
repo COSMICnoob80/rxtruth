@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: rxtruth
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: SOLANA_NETWORK
+        value: devnet
+      - key: TELEGRAPH_BASE_URL
+        value: http://13.237.89.59:7044
+      - key: GROQ_MODEL
+        value: groq/compound-mini
+      - key: CRON_SCHEDULE
+        value: "0 */6 * * *"
+      - key: MAX_CLAIMS_PER_RUN
+        value: "8"
+      - key: HARVEST_QUERIES
+        value: viral health claim,miracle cure warning,health misinformation trend,dangerous home remedy,viral medical advice
+      - key: RUN_TOKEN
+        sync: false
+      - key: SOLANA_PRIVATE_KEY
+        sync: false
+    disk:
+      name: rxtruth-data
+      mountPath: /app/data
+      sizeGB: 1
