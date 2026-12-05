@@ -8,3 +8,7 @@ JUDGE-NOTES.md
 # Private keys must never be committed.
 *.key
 *.pem
+.beat/
+.handoff/
+.commandcode/
+dist-web/
